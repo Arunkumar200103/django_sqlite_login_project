@@ -1,0 +1,9 @@
+{% extends "students/base.html" %}
+{% block title %}Logout | Student Portal{% endblock %}
+{% block content %}
+<div class="card" style="max-width:420px">
+  <h1>Logout</h1><p>Confirm that you want to logout.</p>
+  <form method="post">{% csrf_token %}<button type="submit">Yes, logout</button></form>
+  <a href="{% url 'dashboard' %}">Cancel</a>
+</div>
+{% endblock %}

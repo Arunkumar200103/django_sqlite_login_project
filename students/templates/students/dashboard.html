@@ -1,0 +1,31 @@
+{% extends "students/base.html" %}
+{% block title %}Dashboard | Student Portal{% endblock %}
+{% block content %}
+<div class="card">
+  <h1>Dashboard</h1>
+  <p>Hello, <strong>{{ user.username }}</strong>! You are logged in.</p>
+  <a class="btn" href="{% url 'student_create' %}">+ Add Student</a>
+</div>
+<div class="card">
+  <h2>Students ({{ students|length }})</h2>
+  {% if students %}
+  <table>
+    <thead><tr><th>Name</th><th>Email</th><th>Department</th><th>Actions</th></tr></thead>
+    <tbody>
+    {% for student in students %}
+      <tr>
+        <td>{{ student.name }}</td><td>{{ student.email }}</td><td>{{ student.department }}</td>
+        <td>
+          <a class="btn secondary" href="{% url 'student_update' student.pk %}">Edit</a>
+          <form method="post" action="{% url 'student_delete' student.pk %}" style="display:inline" onsubmit="return confirm('Delete this student?')">
+            {% csrf_token %}<button class="btn danger" type="submit">Delete</button>
+          </form>
+        </td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  {% else %}<p>No students yet. Add your first student.</p>{% endif %}
+</div>
+<form method="post" action="{% url 'logout' %}">{% csrf_token %}<button type="submit" class="btn secondary">Logout</button></form>
+{% endblock %}
